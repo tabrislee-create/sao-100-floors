@@ -58,6 +58,7 @@ status: integration_guide
 |S36|血條、等級、狀態效果、快捷欄、怪物名牌、連擊與傷害數字、地名與目標、背包與任務頁，以及第 24 層樣式的介面外框與觸控鍵|可用|docs/shared/status-hud/README.md docs/shared/status-hud/status-hud.js#createStatusHud,hpView,levelView,touchHudOn,DEFAULT_LABELS,DEFAULT_COLORS docs/shared/status-hud/pages.js#createMenuPages docs/shared/status-hud/status-hud.css docs/shared/status-hud/frame.js#createHudFrame,buildHudFrame,removeHudFrame,joystick,thumbButtons,guardZoom docs/shared/status-hud/frame.css docs/shared/status-hud/menu-frame.js#createMenuFrame|
 |S37|合照按鈕：同伴進場、輪流擺姿勢、鏡頭推近、自動截圖加浮水印、預覽儲存或分享（姿勢與角色由樓層提供）|可用|docs/shared/group-photo/README.md docs/shared/group-photo/example.html docs/shared/group-photo/group-photo.js#createGroupPhoto,drawWatermark docs/shared/group-photo/group-photo-core.js#PHOTO_DEFAULTS,placeParty,entryPoint,nearestLandmark,partyHeading,frameShot,watermarkText,readiness,createTimeline,headingTo|
 |S38|手機實機測試用 FPS 顯示（網址加 ?fps=1，含 1% 低幀、最長幀與動態解析度比例）|可用|docs/shared/fps-meter/README.md docs/shared/fps-meter/example.html docs/shared/fps-meter/fps-meter.css docs/shared/fps-meter/fps-meter.js#createFpsMeter,fpsOn,frameStats,formatStats,PAUSE_MS|
+|S39|傷害、護甲 K(L)、劍技連攜（ms 權威／60Hz 換算）、仇恨 Switch、Boss 韌性 Poise、PRD 掉落、Col 經濟漏斗與互動調參台（對接 S16/S19/S20/S26，不覆寫既有定案）|草案|rfcs/0012-project-cardinal-ace-core.md systems/ace-core/README.md systems/ace-core/project_cardinal_v7_3_gold.py systems/ace-core/generate_derived_tables.py systems/ace-core/build_ace_core.py systems/ace-core/docs/stats-dictionary.md systems/ace-core/docs/derived-formulas.md systems/ace-core/tests/test_ace_core.py docs/shared/ace-core/README.md docs/shared/ace-core/index.html docs/shared/ace-core/ace-core-bundle.json|
 
 只需機讀清單時可執行 `python3 scripts/validate_integration.py --json`。無 Python 時直接讀兩表。索引完整不證明樓層有載入。
 
@@ -305,6 +306,10 @@ F040、059 引用 F1/town-assets.js 的 createTownPBRMaterials。檢查風場參
 ### S38　FPS 顯示
 
 適用：樓層要在手機實機看幀率。來源：第 24 層。先讀 `docs/shared/fps-meter/README.md`。`createFpsMeter({param,position,getScale,parent})` 在網址有 `?fps=1` 時建立計數器，否則回傳 `null`；每幀呼叫 `meter?.tick(now)`，`dispose()` 清理。樣式自帶，避開安全區，點一下重設。驗無參數時不出現、背景切回不產生假的最長幀；執行 `node --test docs/shared/fps-meter/tests/*.test.mjs`。編號可能依其他進行中的共用項目調整。
+
+### S39　ACE-Core 戰鬥、Boss 與經濟數值母盤（草案／可選）
+
+適用：樓層或系統要查閱全塔傷害公式、雙曲線護甲 `K(L)`、跨級免傷上限、劍技連攜有向圖（對齊 `#494` 以 `ms` 為權威時間單位，附 60Hz 步長換算）、動態仇恨／Switch、團本 Boss 韌性槽 `Poise`、四階小怪、PRD 掉落常數、防碰瓷 LA 或 `Col` 經濟漏斗時。來源：[`rfcs/0012-project-cardinal-ace-core.md`](../../rfcs/0012-project-cardinal-ace-core.md)（草案，須公開討論 ≥72 小時並由獨立於發起者的維護者／模組作者審批；在 RFC 定案前不作為樓層強制依賴，亦不覆寫 `#630` RFC-0011 主程式架構）。**不覆寫既有定案**：預設 `s16_default` 唯讀讀取 S16 `docs/shared/stats/stats-rules.json`，並透過 `ace-core-bundle.json` 的 `integration` 鍵輸出給 S19（`shop.js`）、S20（`forge.js`）、S26（`status.js`）、S32（`feel.js`）與 S36（`status-hud/`）選用；與 `#315`／`#444` 有差異的原稿數值隔離於 `cardinal_v7_3_alt`。無初始化與全域狀態；互動調參台 `docs/shared/ace-core/index.html` 不寫入 `localStorage`，且需聯網載入外部 CDN（Tailwind／Chart.js／Lucide／Google Fonts）。驗證：`python3 systems/ace-core/build_ace_core.py --check`、`python3 systems/ace-core/tests/test_ace_core.py`、`python3 systems/ace-core/generate_derived_tables.py`。替代路徑：不採用時維持各層既有數值與 S16／S19／S20／S26 預設設定。編號可能依其他進行中的共用項目調整。
 
 ### 新增或更新共用系統
 
