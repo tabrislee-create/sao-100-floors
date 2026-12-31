@@ -36,7 +36,7 @@ lighting:
   sky_dome_ceiling_height_m: 300        # [估] 高空低壓穹頂
   sunset_kelvin: 2800                   # [估] 血色暮光為常態天色（非事件）：低角度夕照穿過煙塵與水氣的大氣散射，非魔法
   ambient_source: "血色暮光穹頂模擬（非魔法的大氣散射）與港區燈火、訊號燈；燈塔光束＝開港訊號"
-  night_zone: "僅上山往極光小屋的路段逐漸入夜；小屋一帶夜晚、偶爾出現極光"
+  night_zone: "僅上山往極光小屋的路段逐漸入夜；小屋一帶夜晚（偶有極光，僅為景色）"
   steel_visibility_percent: 65          # Act VII 目標值（lore/STRATA_BIBLE.md）
   steel_castle_visibility: "約 65%（Act VII 標準）；鉚接鋼肋、排水鋼管、外露樑柱與上層樓板陰影壓在冰面上，血色暮光下鋼構外骨骼與頭頂桁架可見"
 
