@@ -17,7 +17,7 @@ physics:
 climate:
   base_temp_c:
     day: -6.0                           # [估] 封凍期 −12～−6 的上限／解封後 −6～−2 的下限
-    night: -12.0                        # [估] 封凍期下限；解封後轉高，泥地與鹽田因地熱局部高於周邊
+    night: -12.0                        # [估] 封凍期下限；解封後轉高，泥地因 Fornax 餘熱、鹽田因地熱局部高於周邊
   humidity_percent: 45                  # [估]
   wind:
     dominant_direction: "NW"            # 西北風為主
@@ -36,7 +36,7 @@ lighting:
   sky_dome_ceiling_height_m: 300        # [估] 高空低壓穹頂
   sunset_kelvin: 2800                   # [估] 血色暮光為常態天色（非事件）：低角度夕照穿過煙塵與水氣的大氣散射，非魔法
   ambient_source: "血色暮光穹頂模擬（非魔法的大氣散射）與港區燈火、訊號燈；燈塔光束＝開港訊號"
-  night_zone: "僅上山往極光小屋的路段逐漸入夜；小屋一帶夜晚（偶有極光，僅為景色）"
+  night_zone: "僅上山往極光小屋的路段逐漸入夜；越過冰川後的無人雪山，小屋一帶夜晚（偶有天然極光，非本層主題）"
   steel_visibility_percent: 65          # Act VII 目標值（lore/STRATA_BIBLE.md）
   steel_castle_visibility: "約 65%（Act VII 標準）；鉚接鋼肋、排水鋼管、外露樑柱與上層樓板陰影壓在冰面上，血色暮光下鋼構外骨骼與頭頂桁架可見"
 
